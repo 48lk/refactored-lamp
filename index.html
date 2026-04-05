@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>悬赏任务APP排行榜 | 2026热门推荐</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', Helvetica, sans-serif;
+            padding: 20px 16px 40px;
+            color: #1e2a3e;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding: 8px 0 12px;
+        }
+        .main-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1f2b3c, #2c3e50);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 24px;
+            }
+        }
+        .subhead {
+            font-size: 16px;
+            color: #e67e22;
+            background: #fff2e6;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .subhead i {
+            margin-right: 6px;
+        }
+        .app-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .app-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 16px 18px;
+            gap: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+        .app-icon {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(145deg, #f8faff, #eff3f8);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            color: #2c3e66;
+        }
+        .app-card:nth-child(1) .app-icon, 
+        .app-card:nth-child(2) .app-icon {
+            background: linear-gradient(145deg, #f6e6d3, #f0dbbc);
+            color: #c45a2c;
+            font-weight: 800;
+            font-size: 36px;
+            font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .app-card:nth-child(2) .app-icon {
+            background: linear-gradient(145deg, #e0f0e8, #cde3d8);
+            color: #2a7f4e;
+        }
+        .app-card:nth-child(3) .app-icon { background: linear-gradient(135deg, #eef2ff, #e3e9ff); color: #3b5bdb; }
+        .app-card:nth-child(4) .app-icon { background: linear-gradient(135deg, #fff0f5, #ffe4ef); color: #c44569; }
+        .app-card:nth-child(5) .app-icon { background: linear-gradient(135deg, #e0f7fa, #d4f1f5); color: #008b8b; }
+        .app-card:nth-child(3) .app-icon i, 
+        .app-card:nth-child(4) .app-icon i,
+        .app-card:nth-child(5) .app-icon i {
+            font-size: 34px;
+        }
+        .app-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .app-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .badge-hot {
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 30px;
+        }
+        .app-desc {
+            font-size: 13px;
+            color: #5b6e8c;
+            line-height: 1.4;
+        }
+        .download-btn {
+            flex-shrink: 0;
+            background: linear-gradient(95deg, #2563eb, #1e40af);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .download-btn i {
+            font-size: 14px;
+        }
+        .download-btn:active {
+            transform: scale(0.96);
+        }
+        .download-btn.disabled-btn {
+            background: linear-gradient(95deg, #b9c3d4, #9aa9bf);
+            cursor: pointer;
+            opacity: 0.9;
+        }
+        .footer-note {
+            margin-top: 42px;
+            text-align: center;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            padding: 14px 16px;
+            border-radius: 60px;
+            font-size: 12px;
+            color: #5f6c84;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer-note i {
+            margin-right: 6px;
+            color: #e67e22;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title">📱 悬赏任务APP排行榜</div>
+        <div class="subhead"><i class="fas fa-shield-alt"></i> 满1元提现 · 亲测无套路</div>
+    </div>
+    <div class="app-list">
+        <!-- 赏帮赚 -->
+        <div class="app-card">
+            <div class="app-icon">赏</div>
+            <div class="app-info">
+                <div class="app-name">赏帮赚 <span class="badge-hot"><i class="fas fa-fire"></i> 人气王</span></div>
+                <div class="app-desc">老牌悬赏平台，任务多单价高，新手也能快速上手</div>
+            </div>
+            <a href="https://fxkwe.shangbangzhuan6.top/?code=31231501" class="download-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> 立即下载</a>
+        </div>
+        <!-- 趣闲赚 -->
+        <div class="app-card">
+            <div class="app-icon">趣</div>
+            <div class="app-info">
+                <div class="app-name">趣闲赚 <span class="badge-hot"><i class="fas fa-star"></i> 新手首选</span></div>
+                <div class="app-desc">适合新手，简单任务多，零门槛轻松赚钱</div>
+            </div>
+            <a href="https://a.difsp.cn/omqkv" class="download-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> 立即下载</a>
+        </div>
+        <!-- 秒单 -->
+        <div class="app-card">
+            <div class="app-icon"><i class="fas fa-bolt"></i></div>
+            <div class="app-info">
+                <div class="app-name">秒单 <span class="badge-hot"><i class="fas fa-clock"></i> 极速到账</span></div>
+                <div class="app-desc">专注悬赏任务，提现速度快，秒到账体验感极佳</div>
+            </div>
+            <button class="download-btn disabled-btn" id="btn-miaodan"><i class="fas fa-download"></i> 立即下载</button>
+        </div>
+        <!-- 多趣赚 -->
+        <div class="app-card">
+            <div class="app-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="app-info">
+                <div class="app-name">多趣赚 <span class="badge-hot"><i class="fas fa-mobile-alt"></i> 轻量级</span></div>
+                <div class="app-desc">轻量级APP，天天提现，操作流畅不占内存</div>
+            </div>
+            <button class="download-btn disabled-btn" id="btn-duoqu"><i class="fas fa-download"></i> 立即下载</button>
+        </div>
+        <!-- 红赏帮 -->
+        <div class="app-card">
+            <div class="app-icon"><i class="fas fa-gem"></i></div>
+            <div class="app-info">
+                <div class="app-name">红赏帮 <span class="badge-hot"><i class="fas fa-eye-slash"></i> 清爽无广告</span></div>
+                <div class="app-desc">基本无广告，任务简单纯粹，体验非常干净</div>
+            </div>
+            <button class="download-btn disabled-btn" id="btn-hong"><i class="fas fa-download"></i> 立即下载</button>
+        </div>
+    </div>
+    <div class="footer-note"><i class="fas fa-check-circle"></i> 所有APP均无门槛，1元可提现，请自行甄别。</div>
+</div>
+<script>
+    function showTempNotice() { alert('链接待补充\n\n下载链接正在准备中，请关注后续更新~'); }
+    document.getElementById('btn-miaodan')?.addEventListener('click', showTempNotice);
+    document.getElementById('btn-duoqu')?.addEventListener('click', showTempNotice);
+    document.getElementById('btn-hong')?.addEventListener('click', showTempNotice);
+</script>
+</body>
+</html>
